@@ -1,0 +1,33 @@
+html{
+	margin: 0;
+	padding: 0;
+	overflow-x: hidden;
+}
+
+body{
+	background-color: #383838;
+	height: 100%;
+	margin: 5px;
+	padding: 0;
+}
+
+.modal-footer {
+	position: relative;
+	bottom: 0;
+	width: 100%;
+	color: #ff9;
+}
+
+.main-picture {
+	height: 95%;
+	width: 99.5%;
+	text-align: center;
+}
+
+.main-picture img {
+	height: 450px;
+	width: 50%;
+	padding: 40px;
+	border: 5px groove grey;
+	background: white;
+}

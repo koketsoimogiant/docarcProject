@@ -1,0 +1,16 @@
+html{
+	padding: 0;
+	margin: 0;
+}
+
+body{
+	background: url(imgs/logo/rret2.jpg);
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	overflow-x: hidden;
+}
+
+.jumbotron{
+	background-color: gold;
+	color: white;
+}

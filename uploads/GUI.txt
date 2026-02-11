@@ -1,0 +1,110 @@
+import javax.swing.;
+import java.awt.;
+import java.awt.event.;
+import javax.swing.UIManager;
+import java.util.ArrayList;
+public class GUI extends JPanel
+{
+    private TextArea txtArea1, txtArea2, txtAreaM1, txtAreaM2, txtAreaB1, txtAreaB2;
+    private JButton simulateBtn;
+    private JButton stopBtn;
+    public GUI(){
+        super();
+        try
+        {
+            UIManager ui = new UIManager();
+            ui.setLookAndFeel(ui.getInstalledLookAndFeels()[1].getClassName()); 
+             firstLook can be replaced by the 'javax.swing.plaf.numbus.NimbusLookAndFeel' string
+        }
+        catch(Exception ex)
+        {;}
+        JFrame frame = new JFrame(Go-Back-N Java Simulation Program);
+        frame.setLayout(null);
+        frame.pack();
+        frame.setSize(500,515);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+
+        ========================================================
+
+         Initializations
+        txtArea1 = new TextArea();
+        txtArea2 = new TextArea();
+        txtAreaM1 = new TextArea();
+        txtAreaM2 = new TextArea();
+        txtAreaB1 = new TextArea();
+        txtAreaB2 = new TextArea();
+        simulateBtn = new JButton(Simulate);
+        stopBtn = new JButton(Stop);
+
+         Positioning  locating and layouting
+        txtArea1.setBounds(10, 10, 230, 50);
+        txtArea2.setBounds(250, 10, 230, 50);
+        txtAreaM1.setBounds(10, 60, 230, 300);
+        txtAreaM2.setBounds(250, 60, 230, 300);
+        txtAreaB1.setBounds(10, 370, 230, 60);
+        txtAreaB2.setBounds(250, 370, 230, 60);
+        simulateBtn.setBounds(163, 440, 80, 30);
+        stopBtn.setBounds(250, 440, 80, 30);
+
+         Adding components to the frame
+        frame.add(txtArea1);
+        frame.add(txtArea2);
+        frame.add(txtAreaM1);
+        frame.add(txtAreaM2);
+        frame.add(txtAreaB1);
+        frame.add(txtAreaB2);
+        frame.add(simulateBtn);
+        frame.add(stopBtn);     
+
+        Button Action Handling
+        ButtonHandler handle = new ButtonHandler();
+        simulateBtn.addActionListener(handle);
+        stopBtn.addActionListener(handle);
+        repaint();
+    }
+
+    private class ButtonHandler implements ActionListener
+    {
+        private int cnt = 0;
+        private Timer timer;
+        public void actionPerformed(ActionEvent event)
+        {
+            if (event.getSource() == simulateBtn)
+            {
+                JOptionPane.showMessageDialog(null, Yay! Simulation is starting!);
+                
+                 String Manipulation happens here - from the respective txtAreas
+                String[] host1msg;
+                
+                String delimiter =  ;
+                if (!txtArea1.getText().equalsIgnoreCase())
+                {
+                    host1msg.add(_e_);String text 
+                }
+                
+                ActionListener actListner = new ActionListener() {
+                        @Override
+                        public void actionPerformed(ActionEvent event) {
+                            cnt += 1;
+                            if(cnt % 2 == 0){
+                                txtAreaM1.appendText(Sec = +cnt+  - n);
+                            }
+                            else
+                                txtAreaM2.appendText(Sec = +cnt +  - n);
+                        }
+                    };
+                timer = new Timer(1000, actListner);
+                timer.start();
+                if(cnt == 20)
+                    timer.stop();
+            }
+            if (event.getSource() == stopBtn)
+            {
+                timer.stop();
+                JOptionPane.showMessageDialog(null, Alright! Simulation terminated!);
+            }
+        }
+    }
+}
