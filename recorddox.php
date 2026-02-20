@@ -8,7 +8,7 @@ if (isset($_GET['doc_name']) && isset($_GET['doc_size']) && isset($_GET['doc_typ
 
     # prepare and bind
     $stmt = $conn->prepare("CALL new_document(?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssss", $doc_name, $doc_size, $doc_type, $doc_mod_date, $doc_owner, $doc_access);
+    $stmt->bind_param("ssssss", $doc_name, $doc_size, $doc_type, $doc_mod_date, $doc_owner, $doc_access);
 
     # set parameters and execute
     $doc_name = mysqli_real_escape_string($conn, $_GET['doc_name']);

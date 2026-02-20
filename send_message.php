@@ -20,7 +20,7 @@ if (isset($_POST['text'])) {
     $stmt->execute();
 
     echo "New records created successfully";
-    header("location:chatrooms.php#go");
+    header("location:chatroom.php#go");
 
     $stmt->close();
 }

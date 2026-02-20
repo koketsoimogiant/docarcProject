@@ -54,8 +54,7 @@
 	</div>
 
 	<div class="main-picture">
-		<img src="https://idoc.co.in/application/public/assets/6/images/version-control.png">
-		<!-- Image Extracted from   https://idoc.co.in   -->
+		<img src="files/version-control.png" alt="Archivia" class="center-block">
 	</div>
 
 	<div class="modal-footer">
